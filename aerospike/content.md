@@ -29,18 +29,6 @@ FEATKEY=$(base64 ~/Desktop/evaluation-features.conf)
 docker run -d -e "FEATURES=$FEATKEY" -e "FEATURE_KEY_FILE=env-b64:FEATURES" --name aerospike -p 3000-3002:3000-3002 %%IMAGE%%:ee-[version]
 ```
 
-### Running an Aerospike CE node
-
-```console
-docker run -d --name aerospike -p 3000-3002:3000-3002 %%IMAGE%%:ce-[version]
-```
-
-## Advanced Configuration
-
-The Aerospike Docker image has a default configuration file template that can be populated with individual configuration parameters, as we did before with `FEATURE_KEY_FILE`. Alternatively, it can be replaced with a custom configuration file.
-
-The following sections describe both advanced options.
-
 ### Injecting configuration parameters
 
 You can inject parameters into the configuration template using container-side environment variables with the `-e` flag.
@@ -175,10 +163,6 @@ These images are based on [ubuntu:24.04](https://hub.docker.com/_/ubuntu).
 
 These tags are for Aerospike EE images, and will require a feature key file, such as the one you get with the single-node EE evaluation, or one associated with a commercial enterprise license agreement.
 
-### ce-[version]
-
-These tags are for Aerospike CE images, and do not require a feature key file to start. As mentioned above, the developer API for both is the same, but the editions differ in operational features.
-
 ## Reporting Issues
 
 If you have any problems with or questions about this image, please post on the [Aerospike discussion forum](https://discuss.aerospike.com).
@@ -186,5 +170,3 @@ If you have any problems with or questions about this image, please post on the 
 Enterprise customers are welcome to participate in the community forum, but can also report issues through the enterprise support system.
 
 Aerospike EE evaluation users can open an issue in [aerospike/aerospike-server-enterprise.docker](https://github.com/aerospike/aerospike-server-enterprise.docker/issues).
-
-Aerospike CE users can open an issue in [aerospike/aerospike-server.docker](https://github.com/aerospike/aerospike-server.docker/issues).
